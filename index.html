@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Press The Button — 250+ Cures for Boredom</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #13131f;
+    --border: #2a2a3f;
+    --accent: #7c3aed;
+    --accent2: #06b6d4;
+    --accent3: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --success: #10b981;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* Stars background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, #fff3 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 10%, #fff2 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 80%, #fff2 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 60%, #fff1 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 50%, #fff2 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 15%, #fff2 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 70%, #fff1 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  header {
+    text-align: center;
+    padding: 2rem 1rem 1rem;
+    position: relative;
+    z-index: 1;
+  }
+  header h1 {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -1px;
+  }
+  header p {
+    color: var(--muted);
+    margin-top: .4rem;
+    font-size: .95rem;
+  }
+  #counter {
+    display: inline-block;
+    margin-top: .6rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: .3rem .9rem;
+    font-size: .8rem;
+    color: var(--accent2);
+  }
+
+  /* Category bar */
+  #cats {
+    display: flex;
+    gap: .5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: .8rem 1rem;
+    position: relative;
+    z-index: 1;
+  }
+  .cat-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: .35rem .8rem;
+    border-radius: 99px;
+    cursor: pointer;
+    font-size: .78rem;
+    transition: all .2s;
+    user-select: none;
+  }
+  .cat-btn:hover { border-color: var(--accent); color: var(--text); }
+  .cat-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Main button */
+  #btn-area {
+    display: flex;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    position: relative;
+    z-index: 1;
+  }
+  #mainBtn {
+    position: relative;
+    background: linear-gradient(135deg, var(--accent), #4f46e5);
+    border: none;
+    color: #fff;
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 1.2rem 3rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 0 40px #7c3aed66, 0 8px 32px #0006;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  #mainBtn:hover { transform: scale(1.07); box-shadow: 0 0 60px #7c3aedaa, 0 12px 40px #0008; }
+  #mainBtn:active { transform: scale(.96); }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 40px #7c3aed66, 0 8px 32px #0006; }
+    50% { box-shadow: 0 0 70px #7c3aed99, 0 8px 32px #0006; }
+  }
+
+  /* Activity card */
+  #activity-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 1rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+  #card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    min-height: 200px;
+    display: none;
+    animation: slideUp .35s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  #card.visible { display: block; }
+  #card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  #card-category {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: .6rem;
+  }
+  #card-title {
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  #card-body {
+    color: #94a3b8;
+    line-height: 1.7;
+    font-size: .95rem;
+  }
+  #card-body a { color: var(--accent2); }
+
+  /* Game canvas area */
+  #game-area {
+    margin-top: 1.2rem;
+    background: #0d0d1a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    position: relative;
+  }
+  canvas { display: block; margin: 0 auto; border-radius: 8px; }
+
+  /* Generic game elements */
+  .game-btn {
+    background: var(--accent);
+    border: none;
+    color: #fff;
+    padding: .5rem 1.4rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: .9rem;
+    font-weight: 600;
+    margin-top: .7rem;
+    transition: background .15s, transform .1s;
+  }
+  .game-btn:hover { background: #6d28d9; }
+  .game-btn:active { transform: scale(.96); }
+  .game-btn.danger { background: var(--danger); }
+  .game-btn.success { background: var(--success); }
+  .game-btn.secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .game-score {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent2);
+    margin-bottom: .5rem;
+  }
+  .game-msg {
+    font-size: 1rem;
+    margin: .4rem 0;
+    color: var(--text);
+  }
+  input.game-input {
+    background: #0d0d1a;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: .5rem .8rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    width: 100%;
+    max-width: 320px;
+    margin-top: .5rem;
+    outline: none;
+  }
+  input.game-input:focus { border-color: var(--accent); }
+
+  /* Card actions */
+  #card-actions {
+    display: flex;
+    gap: .7rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  /* Trivia / WYR options */
+  .opt-btn {
+    display: block;
+    width: 100%;
+    background: #0d0d1a;
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-align: left;
+    padding: .7rem 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: .5rem;
+    font-size: .92rem;
+    transition: border-color .15s, background .15s;
+  }
+  .opt-btn:hover { border-color: var(--accent); background: #1a1a2e; }
+  .opt-btn.correct { border-color: var(--success); background: #064e3b33; color: var(--success); }
+  .opt-btn.wrong { border-color: var(--danger); background: #450a0a33; color: var(--danger); }
+  .opt-btn:disabled { cursor: default; }
+
+  /* Progress bar */
+  .pbar-wrap { background: #0d0d1a; border-radius: 999px; height: 6px; margin-top: .5rem; overflow: hidden; }
+  .pbar { height: 6px; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 999px; transition: width .3s; }
+
+  /* Reaction test */
+  #react-box {
+    width: 100%;
+    height: 140px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: background .2s;
+  }
+
+  /* Memory grid */
+  .mem-grid {
+    display: grid;
+    gap: 8px;
+    justify-content: center;
+  }
+  .mem-card {
+    width: 64px; height: 64px;
+    background: #1a1a2e;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 1.8rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: transform .15s;
+    user-select: none;
+  }
+  .mem-card:hover { transform: scale(1.05); }
+  .mem-card.flipped, .mem-card.matched {
+    background: #2a1a4a;
+    border-color: var(--accent);
+  }
+  .mem-card.matched { opacity: .5; cursor: default; }
+
+  /* Simon */
+  .simon-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    max-width: 240px;
+    margin: 0 auto;
+  }
+  .simon-btn {
+    height: 80px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    opacity: .7;
+    transition: opacity .1s, transform .1s;
+  }
+  .simon-btn:active, .simon-btn.lit { opacity: 1; transform: scale(1.04); }
+
+  /* Whack a mole */
+  .mole-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .mole-hole {
+    height: 80px;
+    background: #1a1a2e;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background .1s;
+  }
+  .mole-hole.active { background: #2a1a4a; cursor: crosshair; }
+
+  /* Pong */
+  #pong-canvas { background: #000; }
+
+  /* Tic tac toe */
+  .ttt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    max-width: 240px;
+    margin: 0 auto;
+  }
+  .ttt-cell {
+    height: 72px;
+    background: #1a1a2e;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 2rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .ttt-cell:hover:not(.filled) { background: #2a1a4a; }
+  .ttt-cell.filled { cursor: default; }
+
+  /* Stroop */
+  #stroop-word {
+    font-size: 3rem;
+    font-weight: 900;
+    text-align: center;
+    padding: .8rem;
+    user-select: none;
+  }
+  .stroop-opts { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; margin-top: .7rem; }
+  .stroop-opt {
+    padding: .5rem 1.2rem;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    font-size: .9rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: #fff;
+    transition: transform .1s;
+  }
+  .stroop-opt:hover { transform: scale(1.05); }
+
+  /* Scroll snap for long lists */
+  .fact-text { font-size: 1.1rem; line-height: 1.8; color: var(--text); }
+  .fact-emoji { font-size: 3rem; margin-bottom: .5rem; display: block; }
+
+  .wyr-opts { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-top: 1rem; }
+  .wyr-opt {
+    background: #0d0d1a;
+    border: 2px solid var(--border);
+    color: var(--text);
+    padding: 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+    font-size: .9rem;
+    font-weight: 600;
+    transition: border-color .15s, background .15s;
+  }
+  .wyr-opt:hover { border-color: var(--accent); background: #1a1a2e; }
+  .wyr-opt.chosen-a { border-color: var(--accent2); background: #0c2233; color: var(--accent2); }
+  .wyr-opt.chosen-b { border-color: var(--accent3); background: #231a07; color: var(--accent3); }
+  .wyr-result { margin-top: .7rem; font-size: .85rem; color: var(--muted); text-align: center; }
+
+  /* Riddle */
+  .riddle-answer { display: none; margin-top: .7rem; padding: .7rem 1rem; background: #1a1a2e; border-radius: 10px; border: 1px solid var(--border); }
+
+  /* Morse */
+  .morse-display { font-family: monospace; font-size: 1.4rem; letter-spacing: 4px; color: var(--accent2); }
+
+  /* Snake */
+  #snake-canvas { background: #050510; border-radius: 8px; }
+
+  /* Clicker */
+  #clicker-area {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    background: #050510;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: crosshair;
+  }
+  .clicker-target {
+    position: absolute;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent2), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-size: .7rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: crosshair;
+    transition: opacity .2s;
+    box-shadow: 0 0 12px var(--accent);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: .8rem;
+    position: relative;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PRESS THE BUTTON</h1>
+  <p>250+ ways to cure your boredom</p>
+  <div id="counter">0 activities unlocked</div>
+</header>
+
+<div id="cats">
+  <button class="cat-btn active" data-cat="all">✨ All</button>
+  <button class="cat-btn" data-cat="game">🎮 Mini-Games</button>
+  <button class="cat-btn" data-cat="physical">💪 Physical</button>
+  <button class="cat-btn" data-cat="mental">🧠 Mental</button>
+  <button class="cat-btn" data-cat="creative">🎨 Creative</button>
+  <button class="cat-btn" data-cat="fact">💡 Fun Facts</button>
+  <button class="cat-btn" data-cat="wyr">🤔 Would You Rather</button>
+  <button class="cat-btn" data-cat="trivia">🧩 Trivia</button>
+  <button class="cat-btn" data-cat="challenge">🏆 Challenges</button>
+  <button class="cat-btn" data-cat="riddle">🔮 Riddles</button>
+  <button class="cat-btn" data-cat="relax">🌿 Chill Out</button>
+</div>
+
+<div id="btn-area">
+  <button id="mainBtn" onclick="pressButton()">PRESS ME</button>
+</div>
+
+<div id="activity-wrap">
+  <div id="card">
+    <div id="card-category"></div>
+    <div id="card-title"></div>
+    <div id="card-body"></div>
+    <div id="card-actions">
+      <button class="game-btn" onclick="pressButton()">🎲 Next</button>
+      <button class="game-btn secondary" onclick="document.getElementById('card').classList.remove('visible')">✕ Dismiss</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Made with ✨ | <span id="total-count"></span> activities total
+</footer>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+
+const CATEGORIES = {
+  game:     { label: '🎮 Mini-Game',   color: '#7c3aed' },
+  physical: { label: '💪 Physical',    color: '#ef4444' },
+  mental:   { label: '🧠 Mental',      color: '#06b6d4' },
+  creative: { label: '🎨 Creative',    color: '#f59e0b' },
+  fact:     { label: '💡 Fun Fact',    color: '#10b981' },
+  wyr:      { label: '🤔 Would You Rather', color: '#8b5cf6' },
+  trivia:   { label: '🧩 Trivia',      color: '#f97316' },
+  challenge:{ label: '🏆 Challenge',   color: '#ec4899' },
+  riddle:   { label: '🔮 Riddle',      color: '#a78bfa' },
+  relax:    { label: '🌿 Chill Out',   color: '#34d399' },
+};
+
+const activities = [
+  // ─── MINI-GAMES ─────────────────────────────────────────────────────────
+  { cat:'game', title:'⚡ Reaction Time Test', game:'reaction' },
+  { cat:'game', title:'🧠 Memory Card Match', game:'memory' },
+  { cat:'game', title:'❌ Tic-Tac-Toe vs AI', game:'tictactoe' },
+  { cat:'game', title:'⌨️ Typing Speed Test', game:'typing' },
+  { cat:'game', title:'🔢 Math Blitz', game:'math' },
+  { cat:'game', title:'📝 Word Scramble', game:'scramble' },
+  { cat:'game', title:'🔴 Simon Says', game:'simon' },
+  { cat:'game', title:'🔮 Number Guesser', game:'numguess' },
+  { cat:'game', title:'🔨 Whack-a-Mole', game:'whackamole' },
+  { cat:'game', title:'🎨 Stroop Color Test', game:'stroop' },
+  { cat:'game', title:'🎯 Precision Clicker', game:'clicker' },
+  { cat:'game', title:'🏓 Pong', game:'pong' },
+  { cat:'game', title:'🐍 Snake', game:'snake' },
+  { cat:'game', title:'👆 Click Speed (5s)', game:'clickspeed' },
+  { cat:'game', title:'🔤 Anagram Challenge', game:'anagram' },
+  { cat:'game', title:'🎵 Name That Tune (Hum It!)', game:'hum' },
+
+  // ─── PHYSICAL CHALLENGES ────────────────────────────────────────────────
+  { cat:'physical', title:'Do 20 jumping jacks', body:'Stand up right now and do 20 jumping jacks. Go!' },
+  { cat:'physical', title:'Hold a plank for 30 seconds', body:'Get into a plank position and hold it for 30 full seconds. Time yourself!' },
+  { cat:'physical', title:'Try to lick your elbow', body:'Go on, everybody tries it. 99% of people can\'t do it — can you? 😏' },
+  { cat:'physical', title:'Do 10 push-ups', body:'Drop and give me 10! Modified counts too.' },
+  { cat:'physical', title:'Spin around 5 times then walk straight', body:'Spin quickly 5 times, then try to walk a straight line. Hilarity guaranteed.' },
+  { cat:'physical', title:'Hop on one foot for 30 seconds', body:'Pick a foot, any foot. 30 seconds without touching down!' },
+  { cat:'physical', title:'Try to touch your nose with your tongue', body:'An impossible feat for most, but every tongue is different. Give it a try!' },
+  { cat:'physical', title:'Balance on one foot, eyes closed, 15 seconds', body:'Close your eyes, lift one foot, and balance for 15 seconds. Harder than you think!' },
+  { cat:'physical', title:'Do 15 squats', body:'Feet shoulder-width apart. Down until thighs are parallel. 15 reps. Go!' },
+  { cat:'physical', title:'Pat your head and rub your belly', body:'At the same time. Switch after 10 seconds. Classic coordination challenge.' },
+  { cat:'physical', title:'Walk backwards for 60 seconds', body:'Find a safe open space and walk backwards for a full minute. No peeking!' },
+  { cat:'physical', title:'Say "toy boat" 5 times fast', body:'Toy boat. Toy boat. Toy boat. Toy boat. Toy boat. Did you do it without messing up?' },
+  { cat:'physical', title:'Do 10 burpees', body:'The most hated exercise. 10 burpees, full range. You\'ve got this.' },
+  { cat:'physical', title:'Stand and sit 15 times without hands', body:'From a chair, stand fully upright, sit back down — no hands! 15 reps.' },
+  { cat:'physical', title:'Touch every wall in the room', body:'Tag every wall you can reach in the room. Go!' },
+  { cat:'physical', title:'Do 20 calf raises', body:'Stand on the edge of a step if you have one, or just flat ground. 20 raises.' },
+  { cat:'physical', title:'Spin a pen around your finger', body:'Grab a pen and try to spin it around your index or middle finger. Keep going until you get it.' },
+  { cat:'physical', title:'Do a silent disco for 1 minute', body:'Put headphones in, pick your hype song, and go absolutely unhinged for 60 seconds.' },
+  { cat:'physical', title:'Try to juggle 3 objects', body:'Grab 3 soft objects (socks, small balls, fruit). Try to juggle for at least 10 seconds.' },
+  { cat:'physical', title:'Do 10 diamond push-ups', body:'Put your hands close together forming a diamond shape. 10 push-ups. Triceps burning!' },
+  { cat:'physical', title:'Make your weirdest face for 10 seconds', body:'Hold it for a full 10 seconds. Bonus if someone walks in.' },
+  { cat:'physical', title:'Try the "helicopter" — arms out, spin 10 times', body:'Extend arms fully, spin 10 times slowly. Then stop. Whoa.' },
+  { cat:'physical', title:'Clap your hands above your head 30 times', body:'Reach up, clap overhead, 30 times. Your shoulders will feel it!' },
+  { cat:'physical', title:'Try to snap both hands simultaneously', body:'Can you snap both fingers at exactly the same time? Sounds easy...' },
+  { cat:'physical', title:'Do the worm (or attempt it)', body:'Get on the floor and attempt the worm dance move. No judgment here.' },
+
+  // ─── MENTAL CHALLENGES ──────────────────────────────────────────────────
+  { cat:'mental', title:'Count backwards from 100 by 7s', body:'100, 93, 86, 79... Keep going without a calculator! How far can you get?' },
+  { cat:'mental', title:'Say the alphabet backwards', body:'Z, Y, X, W... Start now. Time yourself. Under 15 seconds is impressive.' },
+  { cat:'mental', title:'Name an animal for every letter A–Z', body:'Antelope, Bear, Cheetah... Go through all 26 letters. X and Q are tough!' },
+  { cat:'mental', title:'Name 20 movies in 60 seconds', body:'Set a timer for 60 seconds and name as many movies as you can. No repeats!' },
+  { cat:'mental', title:'How many words can you make from EXTRAORDINARY?', body:'You have 3 minutes. Extra, ordinary, rain, train, ordinary, droit... See how many you can find!' },
+  { cat:'mental', title:'Think of 5 unusual uses for a paperclip', body:'Beyond holding papers. Lock pick? Bookmark? Reset button poker? Phone stand? Get creative!' },
+  { cat:'mental', title:'Name all 50 US states from memory', body:'Start alphabetically or geographically. How many can you name without looking?' },
+  { cat:'mental', title:'Name a band/artist for every letter A–Z', body:'AC/DC, Beatles, Coldplay... Some letters are brutal (Q? X? Z?).' },
+  { cat:'mental', title:'Think of 10 things that are blue', body:'Sky, ocean, blueberry... quick, 10 things! Then try 10 yellow things.' },
+  { cat:'mental', title:'Name all 8 planets in order from the sun', body:'Mercury, Venus... Can you name them all? Bonus: name their largest moons.' },
+  { cat:'mental', title:'Recite your favorite song lyrics — no music', body:'Pick your favorite song. Recite as much as you can. How well do you actually know it?' },
+  { cat:'mental', title:'Name 10 things that fit in a shoebox', body:'Easy ones first: phone, book... then get creative with smaller things!' },
+  { cat:'mental', title:'List 10 vegetables that are NOT green', body:'Carrot, tomato... wait, is tomato a fruit? 10 non-green vegetables. Go.' },
+  { cat:'mental', title:'Name the capitals of 10 random countries', body:'Think of 10 countries, then try to name their capital cities. How many do you know?' },
+  { cat:'mental', title:'Think of compound words starting with "SUN"', body:'Sunflower, sunburn, sunscreen, sunshine... How many can you find in 2 minutes?' },
+  { cat:'mental', title:'Count how many "F"s are in a paragraph', body:'"Finished files are the result of years of scientific study combined with the experience of years." — How many F\'s? (Most people say 3, the answer is 6!)' },
+  { cat:'mental', title:'The 3-minute memory challenge', body:'Look around the room for 1 minute. Then close your eyes and name everything you can remember. Then check!' },
+  { cat:'mental', title:'Name 5 things starting with each vowel in the room', body:'5 things starting with A, 5 with E, 5 with I, 5 with O, 5 with U — in your current room.' },
+  { cat:'mental', title:'Think of a word rhyming with "orange"', body:'"Sporange" is technically a word. "Blorange" is a hill in Wales. Can you find one that actually works?' },
+  { cat:'mental', title:'List the 7 wonders of the world (ancient OR modern)', body:'Great Pyramid, Colosseum, Machu Picchu... Can you name all 7 of either list?' },
+  { cat:'mental', title:'Name 10 words that are their own antonym (contronyms)', body:'"Cleave" means to split AND to stick together. "Sanction" means to allow AND to penalize. How many can you think of?' },
+  { cat:'mental', title:'Think of 3 things that exist in every country', body:'Mountains? No. Oceans? No. Internet? Probably not. This is harder than it sounds.' },
+  { cat:'mental', title:'Spell "rhythm" backwards without looking', body:'m-y-h-t-h-y-r. Now try "strength" backwards. Now try "squirrel" backwards!' },
+  { cat:'mental', title:'Name something for every color of the rainbow', body:'Red, orange, yellow, green, blue, indigo, violet — one thing that\'s perfectly that color for each.' },
+  { cat:'mental', title:'Memorize this sequence: 8-3-7-2-9-4-6-1-5', body:'Read it once, cover it up, and try to write it from memory. Then try in reverse order.' },
+
+  // ─── CREATIVE ACTIVITIES ─────────────────────────────────────────────────
+  { cat:'creative', title:'Write a haiku about right now', body:'Three lines: 5 syllables, 7 syllables, 5 syllables. Describe your current exact moment.' },
+  { cat:'creative', title:'Invent a new ice cream flavor', body:'Give it a name, describe the taste and texture. What unexpected ingredients does it contain?' },
+  { cat:'creative', title:'Write a 6-word story', body:'Ernest Hemingway famously wrote "For sale: baby shoes, never worn." Write your own 6-word story.' },
+  { cat:'creative', title:'Come up with 10 names for a band', body:'Make them absurd, cool, poetic, or all three. Bonus: pick which genre each band would be.' },
+  { cat:'creative', title:'Invent a new word and define it', body:'Example: "Fröschlich" (adj.) — the specific joy of jumping in puddles. What new word does the world need?' },
+  { cat:'creative', title:'Design your ideal room with no budget', body:'Describe every detail: furniture, colors, lighting, tech, vibe. Money is no object.' },
+  { cat:'creative', title:'Write the opening sentence of a novel', body:'The first line needs to hook the reader instantly. Write 3 options, pick your favorite.' },
+  { cat:'creative', title:'Invent a new holiday and its traditions', body:'What is it called? When is it? What do people do/eat/wear? What\'s its origin story?' },
+  { cat:'creative', title:'Write a fake tweet from a historical figure', body:'What would Abraham Lincoln tweet? Cleopatra? Tesla? Keep their voice authentic.' },
+  { cat:'creative', title:'Invent a new sport using only household items', body:'Name it, describe the rules, how you win, and how many players. Is it an Olympic sport yet?' },
+  { cat:'creative', title:'Write instructions for something basic... for an alien', body:'How would you explain "going to sleep" or "eating" to a being with zero context about Earth life?' },
+  { cat:'creative', title:'Come up with your superhero name and power', body:'What is your hero name? Your origin story? Your one superpower? Your weakness?' },
+  { cat:'creative', title:'Write the worst possible movie pitch', body:'The plot should be terrible, the casting bizarre, the budget inexplicably huge.' },
+  { cat:'creative', title:'Redesign the week — how many days?', body:'If you could restructure the week from scratch: how many days? Which days off? What are they called?' },
+  { cat:'creative', title:'Write a recipe using only what\'s in your kitchen right now', body:'Open your fridge/pantry. What\'s the most interesting dish you could make right now? Write the recipe.' },
+  { cat:'creative', title:'Come up with 3 improvements to your phone', body:'Not features that exist — things that genuinely don\'t exist yet. Hardware, software, anything.' },
+  { cat:'creative', title:'Describe your personality as a weather pattern', body:'"I\'m a sunny morning with a sudden 3pm thunderstorm that clears up by evening." What\'s yours?' },
+  { cat:'creative', title:'Design a flag for your city/town', body:'Colors, symbols, what they represent. Sketch it or describe it in detail.' },
+  { cat:'creative', title:'Write the worst Yelp review ever', body:'Pick a fictional restaurant and write the most dramatic, over-the-top one-star review imaginable.' },
+  { cat:'creative', title:'If you had a theme song, what would it be and why?', body:'What song perfectly captures your energy when you walk into a room? Describe the ideal entrance.' },
+  { cat:'creative', title:'Invent an app that doesn\'t exist yet', body:'Name it, describe what it does, who\'s it for, and why it would go viral.' },
+  { cat:'creative', title:'Write a love poem to your favorite food', body:'Sonnets, haikus, free verse — any form works. Just make it sincere and slightly unhinged.' },
+  { cat:'creative', title:'Describe your perfect day in extreme detail', body:'Start from waking up. Every meal, activity, location, person. Make it so specific it feels real.' },
+  { cat:'creative', title:'Come up with a villain\'s tragic backstory', body:'Every great villain has a reason. Make yours sympathetic, layered, and maybe even kind of valid.' },
+  { cat:'creative', title:'Rewrite a fairy tale with a twist ending', body:'Cinderella refuses to leave at midnight. Goldilocks gets arrested. The Big Bad Wolf is the hero. Go.' },
+
+  // ─── FUN FACTS ───────────────────────────────────────────────────────────
+  { cat:'fact', emoji:'🐙', title:'Octopuses have three hearts', body:'Two pump blood to the gills, one pumps it to the rest of the body. When they swim, the heart that delivers blood to the body stops beating — which is why they prefer crawling.' },
+  { cat:'fact', emoji:'🍯', title:'Honey never expires', body:'Archaeologists have found 3,000-year-old honey in Egyptian tombs that was still perfectly edible. Its low moisture and acidic pH make it essentially immortal.' },
+  { cat:'fact', emoji:'🌩️', title:'Lightning strikes Earth 100 times every second', body:'That\'s about 8.6 million lightning strikes per day, or 3 billion per year. Florida is the lightning capital of the US.' },
+  { cat:'fact', emoji:'🦷', title:'Teeth are the only part of you that can\'t heal', body:'Unlike bone, skin, or muscle, tooth enamel can\'t regenerate. Once it\'s gone, it\'s gone — which is why dentists exist.' },
+  { cat:'fact', emoji:'🌊', title:'The ocean is mostly unexplored', body:'More than 80% of Earth\'s oceans remain unexplored and unmapped. We know more about the surface of the Moon and Mars than we do about the ocean floor.' },
+  { cat:'fact', emoji:'🦋', title:'Butterflies taste with their feet', body:'Tiny taste sensors on their feet tell them whether a plant is good to lay eggs on. They land and immediately "taste" whatever they touch.' },
+  { cat:'fact', emoji:'🌍', title:'A day on Venus is longer than a year on Venus', body:'Venus rotates so slowly that it takes 243 Earth days to complete one rotation — but it only takes 225 Earth days to orbit the Sun.' },
+  { cat:'fact', emoji:'🐘', title:'Elephants are the only animals that can\'t jump', body:'Due to their massive weight and bone structure, elephants\' feet stay on the ground. They\'re also one of the few animals that recognize themselves in mirrors.' },
+  { cat:'fact', emoji:'🧲', title:'A teaspoon of neutron star weighs a billion tons', body:'Neutron stars are so dense that one teaspoon of their material would weigh about 10 million million kilograms on Earth.' },
+  { cat:'fact', emoji:'🦈', title:'Sharks are older than trees', body:'Sharks have existed for about 450 million years. Trees only appeared around 350 million years ago. Sharks survived five mass extinctions.' },
+  { cat:'fact', emoji:'📱', title:'Your phone has more computing power than NASA in 1969', body:'The Apollo 11 computer had 4KB of RAM. Your phone likely has 8GB+ — roughly 2 million times more power.' },
+  { cat:'fact', emoji:'🐴', title:'Horses can sleep standing up', body:'Horses can lock their legs in place using a mechanism called the "stay apparatus," allowing them to doze upright. But for deep REM sleep, they do need to lie down.' },
+  { cat:'fact', emoji:'👁️', title:'Your eye can detect a single photon of light', body:'In total darkness, the human eye is sensitive enough to detect a single photon — the smallest possible unit of light.' },
+  { cat:'fact', emoji:'🌸', title:'Japan has more 100-year-old businesses than any other country', body:'Called "shinise," there are over 33,000 businesses in Japan that are more than 100 years old. One sake brewery has been operating since 1141.' },
+  { cat:'fact', emoji:'🔊', title:'Sound travels 4x faster through water than air', body:'Sound moves at ~343 m/s in air, but ~1,480 m/s in water. Blue whales can communicate across ocean basins this way.' },
+  { cat:'fact', emoji:'🦩', title:'Flamingos are pink because of what they eat', body:'Flamingos are actually born grey. The pink color comes from carotenoid pigments in the algae and crustaceans they eat. Zoo flamingos without the right diet turn white.' },
+  { cat:'fact', emoji:'⏰', title:'A day on Earth is getting longer', body:'Earth\'s rotation is slowing down by about 1.4 milliseconds per century — mostly due to tidal friction from the Moon. In 200 million years, a day will be 25 hours long.' },
+  { cat:'fact', emoji:'🧬', title:'You share 60% of your DNA with a banana', body:'Humans share about 60% of genes with bananas, 85% with mice, and 98.7% with chimpanzees. Basically everything with DNA is distantly related.' },
+  { cat:'fact', emoji:'🧊', title:'Hot water can freeze faster than cold water', body:'Called the Mpemba effect, hot water sometimes freezes faster than cold water under the same conditions. Scientists still debate exactly why this happens.' },
+  { cat:'fact', emoji:'🐜', title:'Ants never sleep', body:'Ants don\'t have the kind of sleep humans do. Instead, they take hundreds of short power naps (about 1 minute each) totaling around 4–5 hours per day.' },
+  { cat:'fact', emoji:'🌌', title:'There are more stars than grains of sand on Earth', body:'Estimates put the number of stars in the observable universe at 10²⁴ — more than all the grains of sand on every beach and desert on Earth combined.' },
+  { cat:'fact', emoji:'🍌', title:'Bananas are slightly radioactive', body:'Bananas contain potassium-40, a naturally radioactive isotope. You\'d need to eat about 10 million bananas at once to receive a lethal dose of radiation.' },
+  { cat:'fact', emoji:'🦠', title:'Your body has more bacteria than human cells', body:'Your body contains roughly 38 trillion bacteria compared to about 30 trillion human cells. Most of them live in your gut.' },
+  { cat:'fact', emoji:'🌪️', title:'A cloud can weigh over a million pounds', body:'An average cumulus cloud contains about 500,000 kg of water droplets — but it stays afloat because the droplets are so tiny and spread over such a large volume.' },
+  { cat:'fact', emoji:'🧠', title:'Your brain generates enough electricity to power a small LED', body:'The brain continuously produces about 12–25 watts of power — enough to illuminate a low-power LED light bulb.' },
+  { cat:'fact', emoji:'🐋', title:'Blue whales\' hearts are the size of a small car', body:'A blue whale\'s heart weighs about 400 pounds and is roughly the size of a golf cart. A human could crawl through its aorta.' },
+  { cat:'fact', emoji:'🌿', title:'Trees can communicate through fungi', body:'Trees share nutrients and send chemical distress signals to each other via an underground fungal network called the mycorrhizal network — sometimes called the "Wood Wide Web."' },
+  { cat:'fact', emoji:'🕰️', title:'Cleopatra lived closer to the Moon landing than to the pyramids', body:'The Great Pyramids were built around 2560 BCE. Cleopatra lived around 30 BCE. The Moon landing was 1969. The pyramids are 2,530 years before Cleopatra; the Moon landing just 2,000 years after.' },
+  { cat:'fact', emoji:'🎸', title:'Oxford University is older than the Aztec Empire', body:'Teaching at Oxford started in 1096. The Aztec Empire was founded around 1428. Oxford is 332 years older.' },
+  { cat:'fact', emoji:'🐢', title:'Some turtles breathe through their butts', body:'Several turtle species, including painted turtles, can absorb oxygen from water through their cloaca (basically their rear end) during winter hibernation underwater.' },
+  { cat:'fact', emoji:'💨', title:'The wind has no sound', body:'Wind itself is silent — what you hear is wind pushing against objects (trees, buildings, your ears). In the middle of a completely open plain with nothing to push against, wind is inaudible.' },
+  { cat:'fact', emoji:'🌙', title:'The Moon is moving away from Earth', body:'The Moon drifts about 3.8 cm further from Earth every year due to tidal forces. In about 600 million years, it will appear too small in the sky to cause total solar eclipses.' },
+  { cat:'fact', emoji:'🐬', title:'Dolphins have names for each other', body:'Dolphins develop unique "signature whistles" that function like names. Other dolphins use a dolphin\'s signature whistle to call to them specifically.' },
+  { cat:'fact', emoji:'🔥', title:'Fire is not actually a thing', body:'Fire isn\'t matter — it\'s a chemical reaction (rapid oxidation). It\'s the visible light and heat released when fuel reacts with oxygen. It has no mass, no weight, no DNA.' },
+  { cat:'fact', emoji:'🦎', title:'Crocodiles can\'t stick their tongues out', body:'Crocodiles\' tongues are firmly attached to the bottom of their mouths and can\'t move much at all. Alligators have the same "problem."' },
+
+  // ─── WOULD YOU RATHER ────────────────────────────────────────────────────
+  { cat:'wyr', title:'Would You Rather...', a:'Be able to fly but only at walking speed', b:'Be able to run at 200 mph but only on the ground' },
+  { cat:'wyr', title:'Would You Rather...', a:'Have the ability to speak every language', b:'Have the ability to play every instrument' },
+  { cat:'wyr', title:'Would You Rather...', a:'Live in a world where it always rains', b:'Live in a world where the sun never fully sets' },
+  { cat:'wyr', title:'Would You Rather...', a:'Have your Google search history made public', b:'Have your text messages from 5 years ago made public' },
+  { cat:'wyr', title:'Would You Rather...', a:'Never need to sleep again', b:'Never need to eat food again (but could still enjoy it)' },
+  { cat:'wyr', title:'Would You Rather...', a:'Be able to pause time but you age normally', b:'Live to 300 but can\'t stop time' },
+  { cat:'wyr', title:'Would You Rather...', a:'Always know when someone is lying', b:'Be able to make anyone believe any one lie per day' },
+  { cat:'wyr', title:'Would You Rather...', a:'Have photographic memory', b:'Be able to forget anything you choose, instantly' },
+  { cat:'wyr', title:'Would You Rather...', a:'Only be able to whisper', b:'Only be able to shout' },
+  { cat:'wyr', title:'Would You Rather...', a:'Know how you die', b:'Know exactly when you die' },
+  { cat:'wyr', title:'Would You Rather...', a:'Have unlimited money but live in the past (1950s)', b:'Have average income but live in 2150' },
+  { cat:'wyr', title:'Would You Rather...', a:'Lose all your memories from birth to now', b:'Lose your ability to form new memories starting today' },
+  { cat:'wyr', title:'Would You Rather...', a:'Be incredibly funny but not attractive', b:'Be incredibly attractive but not funny' },
+  { cat:'wyr', title:'Would You Rather...', a:'Have hands instead of feet', b:'Have feet instead of hands' },
+  { cat:'wyr', title:'Would You Rather...', a:'Only eat your favorite food forever', b:'Never eat your favorite food again' },
+  { cat:'wyr', title:'Would You Rather...', a:'Be famous but hated', b:'Be unknown but beloved by everyone who meets you' },
+  { cat:'wyr', title:'Would You Rather...', a:'Have no internet for a year but get $1 million', b:'Keep internet but get nothing' },
+  { cat:'wyr', title:'Would You Rather...', a:'Be able to talk to animals', b:'Be able to talk to plants' },
+  { cat:'wyr', title:'Would You Rather...', a:'Relive your worst day every Friday', b:'Never experience joy again on Sundays' },
+  { cat:'wyr', title:'Would You Rather...', a:'Have a rewind button for your life (5 mins max)', b:'Have a fast-forward button (skip up to 24 hours)' },
+  { cat:'wyr', title:'Would You Rather...', a:'Know every language on Earth', b:'Know every programming language ever written' },
+  { cat:'wyr', title:'Would You Rather...', a:'Live in a world with magic but no technology', b:'Live in a world with extreme technology but no magic' },
+  { cat:'wyr', title:'Would You Rather...', a:'Never get cold again', b:'Never get hot again' },
+  { cat:'wyr', title:'Would You Rather...', a:'Be 10 years older than you are', b:'Be 10 years younger than you are' },
+  { cat:'wyr', title:'Would You Rather...', a:'Always have to sing instead of speaking', b:'Always have to dance whenever you walk anywhere' },
+
+  // ─── TRIVIA ──────────────────────────────────────────────────────────────
+  { cat:'trivia', q:'What is the smallest country in the world by area?', opts:['Monaco','Vatican City','San Marino','Liechtenstein'], ans:1 },
+  { cat:'trivia', q:'How many bones does an adult human have?', opts:['186','206','226','246'], ans:1 },
+  { cat:'trivia', q:'What element has the chemical symbol "Au"?', opts:['Silver','Aluminum','Gold','Copper'], ans:2 },
+  { cat:'trivia', q:'Which planet rotates on its side?', opts:['Saturn','Neptune','Uranus','Jupiter'], ans:2 },
+  { cat:'trivia', q:'Who painted the Sistine Chapel ceiling?', opts:['Leonardo da Vinci','Raphael','Michelangelo','Caravaggio'], ans:2 },
+  { cat:'trivia', q:'What is the longest river in the world?', opts:['Amazon','Congo','Mississippi','Nile'], ans:3 },
+  { cat:'trivia', q:'In what year did the Berlin Wall fall?', opts:['1987','1989','1991','1993'], ans:1 },
+  { cat:'trivia', q:'What is the most spoken language in the world (by native speakers)?', opts:['English','Spanish','Mandarin Chinese','Hindi'], ans:2 },
+  { cat:'trivia', q:'How many strings does a standard guitar have?', opts:['4','5','6','7'], ans:2 },
+  { cat:'trivia', q:'What is the speed of light (approximately)?', opts:['300,000 km/s','30,000 km/s','3,000,000 km/s','30 km/s'], ans:0 },
+  { cat:'trivia', q:'Which country invented champagne?', opts:['Italy','France','Spain','Germany'], ans:1 },
+  { cat:'trivia', q:'How many sides does a dodecahedron have?', opts:['10','12','14','20'], ans:1 },
+  { cat:'trivia', q:'What is the largest organ of the human body?', opts:['Liver','Brain','Skin','Intestines'], ans:2 },
+  { cat:'trivia', q:'Who wrote "1984"?', opts:['Aldous Huxley','H.G. Wells','George Orwell','Ray Bradbury'], ans:2 },
+  { cat:'trivia', q:'What language has the most native speakers in Africa?', opts:['Arabic','Swahili','French','Yoruba'], ans:0 },
+  { cat:'trivia', q:'In what country would you find Machu Picchu?', opts:['Chile','Bolivia','Peru','Colombia'], ans:2 },
+  { cat:'trivia', q:'What is the hardest natural substance on Earth?', opts:['Titanium','Ruby','Quartz','Diamond'], ans:3 },
+  { cat:'trivia', q:'How many hearts does an octopus have?', opts:['1','2','3','4'], ans:2 },
+  { cat:'trivia', q:'What is the currency of Japan?', opts:['Won','Yen','Yuan','Ringgit'], ans:1 },
+  { cat:'trivia', q:'Who invented the telephone?', opts:['Thomas Edison','Nikola Tesla','Alexander Graham Bell','Guglielmo Marconi'], ans:2 },
+  { cat:'trivia', q:'What is the largest continent by area?', opts:['North America','Africa','Antarctica','Asia'], ans:3 },
+  { cat:'trivia', q:'How long does light from the Sun take to reach Earth?', opts:['3 minutes','8 minutes','20 minutes','1 hour'], ans:1 },
+  { cat:'trivia', q:'What is the chemical formula for water?', opts:['HO','H2O','H3O','HO2'], ans:1 },
+  { cat:'trivia', q:'In which city were the first modern Olympic Games held in 1896?', opts:['Paris','Athens','London','Rome'], ans:1 },
+  { cat:'trivia', q:'What is the name of the largest moon of Saturn?', opts:['Io','Titan','Ganymede','Callisto'], ans:1 },
+
+  // ─── CHALLENGES ──────────────────────────────────────────────────────────
+  { cat:'challenge', title:'🧹 The 5-Minute Tidiness Sprint', body:'Set a timer for 5 minutes. Clean/organize as much as you can. You\'ll feel amazing after.' },
+  { cat:'challenge', title:'📵 Screen-Free 30 Minutes', body:'Put your phone face down, close all tabs. 30 minutes of fully screen-free time. What do you end up doing?' },
+  { cat:'challenge', title:'💌 Write a thank-you message to someone', body:'Think of someone who\'s impacted your life. Send them a genuine thank-you — text, email, or actual letter.' },
+  { cat:'challenge', title:'🥤 Drink a full glass of water right now', body:'Actually do it. Most people are chronically mildly dehydrated. Also: go refill that glass.' },
+  { cat:'challenge', title:'📚 Read 10 pages of a book', body:'Pick up any book (physical or digital). Read 10 pages without distraction. It\'s more than most people read in a week.' },
+  { cat:'challenge', title:'📝 Write down 10 things you\'re grateful for', body:'Not vague things — specific ones. "The way my coffee smells in the morning." Specificity makes it more powerful.' },
+  { cat:'challenge', title:'🌳 Go outside for 15 minutes with no phone', body:'Walk around the block, sit in a park, stand in your yard. No phone. Just exist in the world for a bit.' },
+  { cat:'challenge', title:'🧘 Try a 5-minute guided breathing session', body:'Breathe in for 4 counts, hold 4, out for 6, hold 2. Repeat for 5 minutes. Box breathing reduces anxiety fast.' },
+  { cat:'challenge', title:'📞 Call someone you haven\'t spoken to in a while', body:'Think of someone. Actually call them (not text). Five minutes. It\'ll mean more than you expect.' },
+  { cat:'challenge', title:'🎯 Set one specific goal for tomorrow', body:'Not "be productive." Something like: "Write 200 words of that thing" or "Go to bed by 11." Specific, achievable.' },
+  { cat:'challenge', title:'🧺 Do one chore you\'ve been putting off', body:'The thing you walk past every day. Do it now. The relief is disproportionate to the effort.' },
+  { cat:'challenge', title:'📸 Take 10 interesting photos right now', body:'Without leaving your current building. Find unusual angles, light, textures. Photography challenge: go!' },
+  { cat:'challenge', title:'🗑️ Delete 50 unused apps or old files', body:'Go through your phone or computer. Delete ruthlessly. You\'ll feel lighter.' },
+  { cat:'challenge', title:'🎨 Draw something, anything, for 10 minutes', body:'Doesn\'t have to be good. Just put pen to paper and let your hand move. No judgment.' },
+  { cat:'challenge', title:'🌅 Plan something to look forward to this week', body:'Doesn\'t have to be big: a favorite meal, a walk somewhere new, a movie, calling a friend. Schedule it.' },
+  { cat:'challenge', title:'🎤 Perform a monologue to no one', body:'Pick a movie speech, a poem, or just rant about something you care about. Say it out loud with full commitment.' },
+  { cat:'challenge', title:'🔬 Look up something you\'ve always wondered about', body:'Think of something you\'ve said "I\'ve always wondered about that" to — and actually look it up right now.' },
+  { cat:'challenge', title:'💬 Learn 5 words in a new language', body:'Pick any language. Learn how to say hello, goodbye, thank you, yes, and no. That\'s a start!' },
+  { cat:'challenge', title:'🧩 Solve a sudoku or crossword', body:'Go old school. Find one online or in a newspaper/magazine. Full focus, no distractions.' },
+  { cat:'challenge', title:'🌙 Plan your ideal morning routine', body:'Design your perfect morning from the moment you wake up. Be specific about times. Try it tomorrow.' },
+
+  // ─── RIDDLES ─────────────────────────────────────────────────────────────
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?', ans:'An echo' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'The more you take, the more you leave behind. What am I?', ans:'Footsteps' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'I have cities, but no houses live there. I have mountains, but no trees grow there. I have water, but no fish swim there. What am I?', ans:'A map' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'What can run but never walks, has a mouth but never talks, has a head but never weeps, has a bed but never sleeps?', ans:'A river' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'I\'m light as a feather, yet the strongest man can\'t hold me for five minutes. What am I?', ans:'Your breath' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'What has hands but can\'t clap?', ans:'A clock' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'I have a head and a tail that will never meet. Having too many of me is always a treat. What am I?', ans:'A coin' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'What goes up but never comes down?', ans:'Your age' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'The more you remove from me, the larger I become. What am I?', ans:'A hole' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'I have branches, but no fruit, trunk or leaves. What am I?', ans:'A bank' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'What can you catch but not throw?', ans:'A cold' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'What has a neck but no head?', ans:'A bottle' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'I\'m always in front of you but can never be seen. What am I?', ans:'The future' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'What belongs to you, but other people use it more than you do?', ans:'Your name' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'Forward I am heavy, but backwards I am not. What am I?', ans:'The word "ton" (reads "not" backwards)' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'What gets wetter the more it dries?', ans:'A towel' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'I have an eye but I cannot see. I\'m stronger and faster than any man alive but I have no limbs. What am I?', ans:'A hurricane' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'What can fill a room but takes up no space?', ans:'Light' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'A man walks into a restaurant and orders albatross soup. After one sip, he goes home and kills himself. Why?', ans:'He was a sailor who survived a shipwreck on a deserted island. After his wife died, he ate what he was told was "albatross" soup — but the taste of the real albatross soup at the restaurant told him it wasn\'t what he\'d eaten before. He realized he had eaten his wife.' },
+  { cat:'riddle', title:'🔮 Riddle Me This', q:'What two things can you never eat for breakfast?', ans:'Lunch and dinner' },
+
+  // ─── MORE CHALLENGES ────────────────────────────────────────────────────
+  { cat:'challenge', title:'🌍 Look up a country you know nothing about', body:'Pick a country at random — somewhere you\'ve never thought about. Read its Wikipedia page for 5 minutes. Find one surprising thing.' },
+  { cat:'challenge', title:'🔁 Learn one keyboard shortcut you didn\'t know', body:'Pick an app you use daily. Look up its keyboard shortcuts. Learn one you\'ve never used. Use it right now.' },
+  { cat:'challenge', title:'🎙️ Record a 60-second voice memo', body:'Talk about anything: your day, a random thought, a story. Listen back. Notice how you sound when no one\'s watching.' },
+  { cat:'challenge', title:'🌐 Open a random Wikipedia article', body:'Go to Wikipedia → click "Random article." Read the whole thing. Follow one link. You\'ll end up somewhere unexpected.' },
+  { cat:'challenge', title:'🧼 Deep clean one small thing', body:'Your keyboard. Your phone screen. Your charging cables. One small thing, cleaned properly, feels weirdly satisfying.' },
+  { cat:'challenge', title:'🎯 Learn to do a magic trick', body:'Search "easy magic trick to learn." Pick one, practice it until you can do it smoothly. Then perform it for someone.' },
+  { cat:'challenge', title:'💡 Brainstorm 10 business ideas in 10 minutes', body:'Quantity over quality. Timer on. Don\'t judge them — just generate. One of them might be less bad than the others.' },
+  { cat:'challenge', title:'🗺️ Plan a trip you\'ll never take (but might)', body:'Pick a destination that\'s been in the back of your mind. Look up flights, hotels, things to do. Even if it\'s just dreaming.' },
+
+  // ─── MORE CREATIVE ───────────────────────────────────────────────────────
+  { cat:'creative', title:'Write a product review for the sun', body:'1-5 stars. Pros and cons. Would you recommend it? What would you change? Be thorough.' },
+  { cat:'creative', title:'Design an alien species', body:'What do they look like? How do they communicate? What do they eat? What\'s their greatest cultural achievement? Go deep.' },
+  { cat:'creative', title:'Write a children\'s book in 10 sentences', body:'Main character, problem, journey, resolution. Ten sentences. Give it a title. It should be readable to a 6-year-old.' },
+  { cat:'creative', title:'Come up with a conspiracy theory about something mundane', body:'Why do shopping carts always have one bad wheel? Who benefits? What are they hiding? Make it just plausible enough.' },
+
+  // ─── MORE MENTAL ─────────────────────────────────────────────────────────
+  { cat:'mental', title:'Name a movie for every letter of the alphabet', body:'A is for Alien, B is for Braveheart... go through all 26. Q, X, and Z are the hard ones.' },
+  { cat:'mental', title:'Estimate how many hours you\'ve slept in your life', body:'Average hours per night × 365 × your age. Then figure out what percentage of your life you\'ve been unconscious.' },
+  { cat:'mental', title:'Think of a food for every color of the rainbow', body:'One food that is NATURALLY that color — red, orange, yellow, green, blue, indigo, violet. Blue is the hardest.' },
+
+  // ─── MORE FUN FACTS ──────────────────────────────────────────────────────
+  { cat:'fact', emoji:'🪰', title:'Flies taste with their feet', body:'Flies have taste receptors on their tarsi (feet). When they land on something, they immediately know if it\'s edible. That\'s why they rub their feet together — cleaning their taste sensors.' },
+  { cat:'fact', emoji:'📏', title:'A "jiffy" is an actual unit of time', body:'In physics, a jiffy is either 1/100th of a second or the time it takes light to travel 1 centimeter (~33.4 picoseconds). So "I\'ll be there in a jiffy" is technically accurate.' },
+  { cat:'fact', emoji:'🏔️', title:'Everest is not the closest point to space', body:'Mount Chimborazo in Ecuador, despite being 2.5km shorter than Everest, is the farthest point from Earth\'s center due to the planet\'s equatorial bulge.' },
+  { cat:'fact', emoji:'🐝', title:'Bees can recognize human faces', body:'Honeybees can learn to recognize human faces using the same "configural processing" technique humans use — looking at features as a whole rather than individually.' },
+
+  // ─── RELAX / CHILL OUT ───────────────────────────────────────────────────
+  { cat:'relax', title:'🌊 5-Minute Ocean Sound Meditation', body:'Close your eyes. Imagine you\'re sitting on a warm beach. Waves roll in slowly. With each wave, breathe in. As it retreats, breathe out. Do this for 5 minutes. The world can wait.' },
+  { cat:'relax', title:'🌙 Progressive Muscle Relaxation', body:'Starting with your toes: tense the muscles for 5 seconds, then release. Work your way up — calves, thighs, stomach, hands, arms, shoulders, face. By the end your whole body should feel like warm jelly.' },
+  { cat:'relax', title:'📓 3-Line Journal Entry', body:'Write down three things: one thing that happened today, one thing you felt, one thing you\'re looking forward to. Three lines. That\'s it. Done.' },
+  { cat:'relax', title:'🎵 Play your comfort album from start to finish', body:'Not shuffle. Not a playlist. One album, track 1 to the end, doing nothing else while it plays. Listening to music as an activity.' },
+  { cat:'relax', title:'☁️ Cloud watch for 5 minutes', body:'Go outside or look out a window. Watch clouds for five minutes. Find shapes. Don\'t do anything else. Let your brain just wander.' },
+  { cat:'relax', title:'🍵 Make yourself a proper hot drink', body:'Tea, coffee, hot chocolate — your choice. Make it slowly. Notice the smell, the warmth of the cup, the color. Drink it away from screens.' },
+  { cat:'relax', title:'🛁 Plan your ideal bath or long shower', body:'Imagine everything about it: temperature, scents, music, lighting, duration. Then actually do it tonight.' },
+  { cat:'relax', title:'🌱 Water or tend to a plant', body:'If you have a plant, give it some attention. Check the soil, wipe the leaves, rotate it toward the light. If you don\'t have a plant — maybe it\'s time.' },
+  { cat:'relax', title:'📖 Read the first chapter of something new', body:'Open a book you\'ve been meaning to start. Just the first chapter. No commitment. See how it feels.' },
+  { cat:'relax', title:'🧩 Do a very easy puzzle or coloring page', body:'Low stakes, repetitive, satisfying. Find a simple jigsaw, a coloring sheet, or a dot-to-dot. Let your brain coast.' },
+  { cat:'relax', title:'🌸 Mindful observation: pick one object', body:'Pick any object near you. Study it for 2 full minutes. Notice every detail — texture, color, weight, history. Where was it made? How did it get to you?' },
+  { cat:'relax', title:'🌅 Watch one sunrise or sunset this week', body:'Not as a photo for social media. Just watch it, fully, until it\'s done. Mark it in your calendar for this week.' },
+  { cat:'relax', title:'💤 The 4-7-8 breathing technique', body:'Breathe in for 4 counts. Hold for 7. Exhale slowly for 8. Repeat 4 times. This activates your parasympathetic nervous system and can calm you in minutes.' },
+  { cat:'relax', title:'🏠 Slow walk through your home', body:'Walk through every room incredibly slowly, like you\'re seeing it for the first time. What do you notice that you normally walk past?' },
+  { cat:'relax', title:'🌟 Visualize your ideal life in 5 years', body:'Close your eyes. It\'s 5 years from now and everything went exactly how you hoped. Where are you? What does your day look like? Who are you with? Stay there for a few minutes.' },
+];
+
+// ─── STATE ────────────────────────────────────────────────────────────────
+let activeCat = 'all';
+let seen = new Set();
+let currentActivity = null;
+let gameCleanup = null;
+let totalDone = 0;
+
+document.getElementById('total-count').textContent = activities.length;
+
+// ─── CATEGORY FILTER ─────────────────────────────────────────────────────
+document.querySelectorAll('.cat-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    seen.clear();
+  });
+});
+
+// ─── MAIN BUTTON ─────────────────────────────────────────────────────────
+function pressButton() {
+  if (gameCleanup) { try { gameCleanup(); } catch(e){} gameCleanup = null; }
+
+  const pool = activities.filter(a => activeCat === 'all' || a.cat === activeCat);
+  if (!pool.length) return;
+
+  let unseen = pool.filter(a => !seen.has(a));
+  if (!unseen.length) { seen.clear(); unseen = pool; }
+
+  const act = unseen[Math.floor(Math.random() * unseen.length)];
+  seen.add(act);
+  currentActivity = act;
+  totalDone++;
+  document.getElementById('counter').textContent = `${totalDone} activit${totalDone===1?'y':'ies'} done`;
+
+  renderActivity(act);
+}
+
+// ─── RENDERER ────────────────────────────────────────────────────────────
+function renderActivity(act) {
+  const card = document.getElementById('card');
+  const catInfo = CATEGORIES[act.cat];
+  document.getElementById('card-category').style.color = catInfo.color;
+  document.getElementById('card-category').textContent = catInfo.label;
+  document.getElementById('card-title').textContent = act.title || (act.q ? '🧩 ' + act.q : '');
+  document.getElementById('card-body').innerHTML = '';
+
+  const body = document.getElementById('card-body');
+
+  if (act.emoji) {
+    const em = document.createElement('span');
+    em.className = 'fact-emoji';
+    em.textContent = act.emoji;
+    body.appendChild(em);
+  }
+
+  if (act.cat === 'game') {
+    const div = document.createElement('div');
+    div.id = 'game-area';
+    body.appendChild(div);
+    gameCleanup = GAMES[act.game](div);
+  } else if (act.cat === 'wyr') {
+    renderWYR(act, body);
+  } else if (act.cat === 'trivia') {
+    renderTrivia(act, body);
+  } else if (act.cat === 'riddle') {
+    renderRiddle(act, body);
+  } else if (act.body) {
+    const p = document.createElement('p');
+    p.className = 'fact-text';
+    p.textContent = act.body;
+    body.appendChild(p);
+  }
+
+  card.classList.remove('visible');
+  requestAnimationFrame(() => { card.classList.add('visible'); });
+  card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function renderWYR(act, body) {
+  const wrap = document.createElement('div');
+  wrap.className = 'wyr-opts';
+  let chosen = false;
+  [act.a, act.b].forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'wyr-opt';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => {
+      if (chosen) return;
+      chosen = true;
+      wrap.querySelectorAll('.wyr-opt').forEach((b,j) => {
+        b.classList.add(j===0?'chosen-a':'chosen-b');
+        b.disabled = true;
+      });
+      const result = document.createElement('p');
+      result.className = 'wyr-result';
+      result.textContent = i===0 ? '🔵 You chose A! Bold.' : '🟡 You chose B! Interesting.';
+      body.appendChild(result);
+    });
+    wrap.appendChild(btn);
+  });
+  body.appendChild(wrap);
+}
+
+function renderTrivia(act, body) {
+  const qp = document.createElement('p');
+  qp.className = 'fact-text';
+  qp.style.fontWeight = '600';
+  qp.style.marginBottom = '.7rem';
+  qp.textContent = act.q;
+  body.appendChild(qp);
+  let answered = false;
+  act.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = String.fromCharCode(65+i) + '. ' + opt;
+    btn.addEventListener('click', () => {
+      if (answered) return;
+      answered = true;
+      body.querySelectorAll('.opt-btn').forEach((b,j) => {
+        b.disabled = true;
+        if (j === act.ans) b.classList.add('correct');
+        else if (j === i && i !== act.ans) b.classList.add('wrong');
+      });
+      const res = document.createElement('p');
+      res.style.marginTop = '.7rem';
+      res.style.fontWeight = '600';
+      res.textContent = i===act.ans ? '✅ Correct!' : `❌ The answer was: ${act.opts[act.ans]}`;
+      res.style.color = i===act.ans ? 'var(--success)' : 'var(--danger)';
+      body.appendChild(res);
+    });
+    body.appendChild(btn);
+  });
+}
+
+function renderRiddle(act, body) {
+  const qp = document.createElement('p');
+  qp.className = 'fact-text';
+  qp.style.fontStyle = 'italic';
+  qp.style.fontSize = '1.05rem';
+  qp.textContent = act.q;
+  body.appendChild(qp);
+
+  const revDiv = document.createElement('div');
+  revDiv.className = 'riddle-answer';
+  revDiv.innerHTML = `<strong>Answer:</strong> ${act.ans}`;
+
+  const revBtn = document.createElement('button');
+  revBtn.className = 'game-btn secondary';
+  revBtn.style.marginTop = '.7rem';
+  revBtn.textContent = '👁️ Reveal Answer';
+  revBtn.addEventListener('click', () => {
+    revDiv.style.display = 'block';
+    revBtn.style.display = 'none';
+  });
+  body.appendChild(revBtn);
+  body.appendChild(revDiv);
+}
+
+// ─── GAMES ────────────────────────────────────────────────────────────────
+const GAMES = {};
+
+// REACTION TIME
+GAMES.reaction = (el) => {
+  let state = 'idle', startTime, timeoutId;
+  el.innerHTML = `
+    <div class="game-score" id="rt-score">Click when green!</div>
+    <div id="react-box" style="background:#1a1a2e">Waiting...</div>
+    <button class="game-btn" id="rt-start">Start</button>`;
+  const box = el.querySelector('#react-box');
+  const score = el.querySelector('#rt-score');
+
+  function start() {
+    state = 'waiting';
+    box.style.background = '#1a1a2e';
+    box.style.cursor = 'default';
+    box.textContent = 'Get ready...';
+    score.textContent = 'Wait for green...';
+    el.querySelector('#rt-start').style.display = 'none';
+    timeoutId = setTimeout(() => {
+      state = 'go';
+      box.style.background = '#065f46';
+      box.style.cursor = 'pointer';
+      box.textContent = 'CLICK NOW!';
+      startTime = performance.now();
+    }, 1000 + Math.random() * 3000);
+  }
+
+  box.addEventListener('click', () => {
+    if (state === 'go') {
+      const ms = Math.round(performance.now() - startTime);
+      score.textContent = `⚡ ${ms}ms — ${ms<200?'🚀 Superhuman!':ms<300?'🔥 Excellent!':ms<450?'👍 Good!':'😴 Keep practicing!'}`;
+      box.style.background = '#1a1a2e';
+      box.textContent = 'Click Start to try again';
+      state = 'done';
+      el.querySelector('#rt-start').style.display = '';
+      el.querySelector('#rt-start').textContent = 'Try Again';
+    } else if (state === 'waiting') {
+      clearTimeout(timeoutId);
+      score.textContent = '❌ Too early! Wait for green.';
+      box.style.background = '#450a0a';
+      box.textContent = 'Too early!';
+      state = 'done';
+      el.querySelector('#rt-start').style.display = '';
+      el.querySelector('#rt-start').textContent = 'Try Again';
+    }
+  });
+  el.querySelector('#rt-start').addEventListener('click', start);
+};
+
+// MEMORY CARDS
+GAMES.memory = (el) => {
+  const emojis = ['🦊','🐸','🦋','🌟','🍕','🎸','🚀','🌈'];
+  let deck = [...emojis,...emojis].sort(()=>Math.random()-.5);
+  let flipped=[], matched=0, moves=0, locked=false;
+
+  el.innerHTML = `<div class="game-score" id="mem-score">Pairs: 0/8 | Moves: 0</div>
+    <div class="mem-grid" style="grid-template-columns:repeat(4,1fr)">${deck.map((_,i)=>`<div class="mem-card" data-i="${i}">❓</div>`).join('')}</div>`;
+
+  el.querySelectorAll('.mem-card').forEach(card => {
+    card.addEventListener('click', () => {
+      if (locked || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+      const i = +card.dataset.i;
+      card.textContent = deck[i];
+      card.classList.add('flipped');
+      flipped.push({card, i});
+      if (flipped.length === 2) {
+        moves++;
+        locked = true;
+        const [a,b] = flipped;
+        if (deck[a.i] === deck[b.i]) {
+          a.card.classList.add('matched'); b.card.classList.add('matched');
+          matched++;
+          flipped=[];
+          locked=false;
+          el.querySelector('#mem-score').textContent = `Pairs: ${matched}/8 | Moves: ${moves}`;
+          if (matched===8) {
+            setTimeout(()=>{ el.querySelector('#mem-score').textContent = `🎉 Done in ${moves} moves!`; },300);
+          }
+        } else {
+          setTimeout(()=>{
+            a.card.textContent='❓'; a.card.classList.remove('flipped');
+            b.card.textContent='❓'; b.card.classList.remove('flipped');
+            flipped=[]; locked=false;
+            el.querySelector('#mem-score').textContent = `Pairs: ${matched}/8 | Moves: ${moves}`;
+          }, 900);
+        }
+      }
+    });
+  });
+};
+
+// TIC-TAC-TOE
+GAMES.tictactoe = (el) => {
+  let board = Array(9).fill(''), turn = 'X', over = false;
+  const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const check = (b,p) => wins.some(w=>w.every(i=>b[i]===p));
+  const corners=[0,2,6,8], sides=[1,3,5,7];
+
+  function aiMove() {
+    // win
+    for(let i=0;i<9;i++){if(!board[i]){board[i]='O';if(check(board,'O'))return i;board[i]='';}}
+    // block
+    for(let i=0;i<9;i++){if(!board[i]){board[i]='X';if(check(board,'X')){board[i]='';return i;}board[i]='';}}
+    // center
+    if(!board[4])return 4;
+    // corner
+    for(let c of corners)if(!board[c])return c;
+    // side
+    for(let s of sides)if(!board[s])return s;
+    return -1;
+  }
+
+  function render() {
+    el.innerHTML = `<div class="game-msg" id="ttt-msg"></div>
+      <div class="ttt-grid">${board.map((v,i)=>`<div class="ttt-cell ${v?'filled':''}" data-i="${i}">${v||''}</div>`).join('')}</div>
+      ${over?'<button class="game-btn" id="ttt-reset">Play Again</button>':''}`;
+    const msg = el.querySelector('#ttt-msg');
+    if(check(board,'X')) { msg.textContent='🎉 You win!'; msg.style.color='var(--success)'; }
+    else if(check(board,'O')) { msg.textContent='🤖 AI wins!'; msg.style.color='var(--danger)'; }
+    else if(!board.includes('')) { msg.textContent='🤝 Draw!'; msg.style.color='var(--accent3)'; }
+    else { msg.textContent = turn==='X'?'Your turn (✕)':'AI thinking...'; }
+    el.querySelectorAll('.ttt-cell').forEach(cell=>{
+      cell.addEventListener('click',()=>{
+        const i=+cell.dataset.i;
+        if(over||board[i]||turn!=='X')return;
+        board[i]='X';
+        if(check(board,'X')||!board.includes('')){over=true;render();return;}
+        turn='O'; render();
+        setTimeout(()=>{
+          const ai=aiMove();
+          if(ai>=0)board[ai]='O';
+          if(check(board,'O')||!board.includes(''))over=true;
+          turn='X';render();
+        },400);
+      });
+    });
+    el.querySelector('#ttt-reset')?.addEventListener('click',()=>{board=Array(9).fill('');turn='X';over=false;render();});
+  }
+  render();
+};
+
+// TYPING SPEED
+GAMES.typing = (el) => {
+  const sentences = [
+    'The quick brown fox jumps over the lazy dog.',
+    'Pack my box with five dozen liquor jugs.',
+    'How vexingly quick daft zebras jump!',
+    'The five boxing wizards jump quickly.',
+    'Sphinx of black quartz, judge my vow.',
+  ];
+  let target = sentences[Math.floor(Math.random()*sentences.length)];
+  let started = false, startTime;
+
+  el.innerHTML = `
+    <p style="font-family:monospace;font-size:1rem;color:var(--muted);margin-bottom:.7rem;line-height:1.7">${target}</p>
+    <input class="game-input" id="type-input" placeholder="Start typing..." autocomplete="off" autocorrect="off" spellcheck="false">
+    <div class="game-msg" id="type-msg" style="margin-top:.5rem"></div>`;
+
+  const inp = el.querySelector('#type-input');
+  inp.addEventListener('input', () => {
+    if (!started) { started=true; startTime=performance.now(); }
+    const val = inp.value;
+    if (val === target) {
+      const elapsed = (performance.now()-startTime)/1000;
+      const wpm = Math.round((target.split(' ').length / elapsed)*60);
+      const msg = el.querySelector('#type-msg');
+      msg.style.color = 'var(--success)';
+      msg.textContent = `✅ Done! ${wpm} WPM in ${elapsed.toFixed(1)}s — ${wpm>80?'🚀 Pro!':wpm>50?'🔥 Great!':wpm>30?'👍 Good!':'Keep practicing!'}`;
+      inp.disabled=true;
+    }
+  });
+};
+
+// MATH BLITZ
+GAMES.math = (el) => {
+  let score=0, lives=3, q, ans;
+  function newQ() {
+    const ops=['+','-','×'];
+    const op=ops[Math.floor(Math.random()*ops.length)];
+    let a=Math.floor(Math.random()*20)+1, b=Math.floor(Math.random()*20)+1;
+    if(op==='+'){ans=a+b;q=`${a} + ${b}`;}
+    else if(op==='-'){if(a<b)[a,b]=[b,a];ans=a-b;q=`${a} − ${b}`;}
+    else{a=Math.floor(Math.random()*12)+1;b=Math.floor(Math.random()*12)+1;ans=a*b;q=`${a} × ${b}`;}
+  }
+  function render() {
+    newQ();
+    el.innerHTML = `
+      <div class="game-score">Score: ${score} | Lives: ${'❤️'.repeat(lives)}</div>
+      <div style="font-size:2.5rem;font-weight:900;text-align:center;margin:.7rem 0">${q} = ?</div>
+      <input class="game-input" id="math-inp" type="number" placeholder="Your answer" autofocus>
+      <button class="game-btn" id="math-submit" style="margin-left:.5rem">Submit</button>
+      <div class="game-msg" id="math-msg"></div>`;
+    const submit = () => {
+      const val = +el.querySelector('#math-inp').value;
+      const msg = el.querySelector('#math-msg');
+      if(val===ans){score++;msg.style.color='var(--success)';msg.textContent='✅ Correct!';}
+      else{lives--;msg.style.color='var(--danger)';msg.textContent=`❌ The answer was ${ans}`;}
+      if(lives<=0){el.innerHTML=`<div class="game-score">💀 Game over! Score: ${score}</div><button class="game-btn" id="math-restart">Play Again</button>`;
+        el.querySelector('#math-restart').addEventListener('click',()=>{score=0;lives=3;render();});return;}
+      setTimeout(render,800);
+    };
+    el.querySelector('#math-submit').addEventListener('click',submit);
+    el.querySelector('#math-inp').addEventListener('keydown',e=>{if(e.key==='Enter')submit();});
+  }
+  render();
+};
+
+// WORD SCRAMBLE
+GAMES.scramble = (el) => {
+  const words = [['BOREDOM','the state of being uninterested'],['GALAXY','a system of millions of stars'],['PYTHON','a programming language or big snake'],
+    ['CRYSTAL','a transparent solid mineral'],['THUNDER','the loud noise from lightning'],['JOURNEY','a long travel from one place to another'],
+    ['DOLPHIN','an intelligent marine mammal'],['ECLIPSE','when one celestial body blocks another'],['PHANTOM','a ghost or ghostly figure'],['VELVET','a soft fabric with a dense pile']];
+  let [word, hint] = words[Math.floor(Math.random()*words.length)];
+  const scrambled = word.split('').sort(()=>Math.random()-.5).join('');
+  el.innerHTML = `
+    <p style="color:var(--muted);font-size:.85rem">Unscramble this word:</p>
+    <div style="font-size:2.5rem;font-weight:900;letter-spacing:8px;text-align:center;margin:.5rem 0;color:var(--accent2)">${scrambled}</div>
+    <p style="color:var(--muted);font-size:.82rem;text-align:center;margin-bottom:.5rem">Hint: ${hint}</p>
+    <input class="game-input" id="scr-inp" placeholder="Your answer..." autocorrect="off" autocapitalize="off" spellcheck="false">
+    <div class="game-msg" id="scr-msg" style="margin-top:.5rem"></div>
+    <button class="game-btn secondary" id="scr-give">Give up</button>`;
+  const check = () => {
+    const val = el.querySelector('#scr-inp').value.toUpperCase().trim();
+    const msg = el.querySelector('#scr-msg');
+    if (val===word) {
+      msg.style.color='var(--success)'; msg.textContent='🎉 Correct! You got it!';
+      el.querySelector('#scr-inp').disabled=true;
+    } else if (val.length>=word.length) {
+      msg.style.color='var(--danger)'; msg.textContent='❌ Not quite, keep trying!';
+    }
+  };
+  el.querySelector('#scr-inp').addEventListener('input', check);
+  el.querySelector('#scr-give').addEventListener('click',()=>{
+    const msg = el.querySelector('#scr-msg');
+    msg.style.color='var(--muted)'; msg.textContent=`The word was: ${word}`;
+  });
+};
+
+// SIMON SAYS
+GAMES.simon = (el) => {
+  const colors = ['#ef4444','#22c55e','#3b82f6','#eab308'];
+  let seq=[], step=0, score=0, accepting=false;
+
+  function render() {
+    el.innerHTML = `
+      <div class="game-score" id="sim-score">Score: ${score}</div>
+      <div class="game-msg" id="sim-msg">Watch the pattern!</div>
+      <div class="simon-grid">${colors.map((c,i)=>`<button class="simon-btn" data-i="${i}" style="background:${c}"></button>`).join('')}</div>
+      <button class="game-btn" id="sim-start">Start</button>`;
+    el.querySelectorAll('.simon-btn').forEach(b=>{
+      b.addEventListener('click',()=>{
+        if(!accepting)return;
+        const i=+b.dataset.i;
+        flashBtn(i,100);
+        if(i!==seq[step]){
+          el.querySelector('#sim-msg').textContent='❌ Wrong! Game over.';
+          el.querySelector('#sim-msg').style.color='var(--danger)';
+          accepting=false;
+          el.querySelector('#sim-start').style.display='';
+          el.querySelector('#sim-start').textContent='Play Again';
+          return;
+        }
+        step++;
+        if(step===seq.length){
+          score++;
+          el.querySelector('#sim-score').textContent=`Score: ${score}`;
+          el.querySelector('#sim-msg').textContent=`✅ Level ${score} done!`;
+          setTimeout(nextRound,800);
+        }
+      });
+    });
+    el.querySelector('#sim-start').addEventListener('click',()=>{seq=[];score=0;step=0;nextRound();el.querySelector('#sim-start').style.display='none';});
+  }
+
+  function flashBtn(i,dur,cb) {
+    const btn=el.querySelectorAll('.simon-btn')[i];
+    btn.classList.add('lit');
+    setTimeout(()=>{btn.classList.remove('lit');if(cb)cb();},dur);
+  }
+
+  function nextRound() {
+    seq.push(Math.floor(Math.random()*4));
+    step=0; accepting=false;
+    el.querySelector('#sim-msg').textContent='Watch...';
+    el.querySelector('#sim-msg').style.color='var(--text)';
+    playSeq(0);
+  }
+
+  function playSeq(i) {
+    if(i>=seq.length){accepting=true;el.querySelector('#sim-msg').textContent='Your turn!';return;}
+    setTimeout(()=>{flashBtn(seq[i],500,()=>playSeq(i+1));}, i*700);
+  }
+  render();
+};
+
+// NUMBER GUESSING
+GAMES.numguess = (el) => {
+  let target = Math.floor(Math.random()*100)+1, attempts=0;
+  el.innerHTML = `
+    <p class="game-msg">I'm thinking of a number between <strong>1 and 100</strong></p>
+    <input class="game-input" id="ng-inp" type="number" min="1" max="100" placeholder="Your guess...">
+    <button class="game-btn" id="ng-go">Guess</button>
+    <div class="game-msg" id="ng-msg"></div>
+    <div class="pbar-wrap"><div class="pbar" id="ng-bar" style="width:0%"></div></div>`;
+  const go = () => {
+    const val = +el.querySelector('#ng-inp').value;
+    const msg = el.querySelector('#ng-msg');
+    attempts++;
+    if(val<1||val>100){msg.textContent='Pick between 1 and 100!';return;}
+    if(val===target){
+      msg.style.color='var(--success)';
+      msg.textContent=`🎉 Correct! You got it in ${attempts} guess${attempts===1?'':'es'}!`;
+      el.querySelector('#ng-bar').style.width='100%';
+      el.querySelector('#ng-inp').disabled=true; el.querySelector('#ng-go').disabled=true;
+    } else {
+      msg.style.color='var(--accent3)';
+      msg.textContent=val<target?`📈 Too low! (Attempt ${attempts})`:`📉 Too high! (Attempt ${attempts})`;
+      const pct = 100-Math.abs(target-val);
+      el.querySelector('#ng-bar').style.width=Math.max(10,pct)+'%';
+    }
+  };
+  el.querySelector('#ng-go').addEventListener('click',go);
+  el.querySelector('#ng-inp').addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+};
+
+// WHACK A MOLE
+GAMES.whackamole = (el) => {
+  let score=0, active=-1, timeoutId, interval=900, gameRunning=false;
+  el.innerHTML = `
+    <div class="game-score" id="wam-score">Score: 0</div>
+    <div class="mole-grid">${Array(9).fill(0).map((_,i)=>`<div class="mole-hole" data-i="${i}">🕳️</div>`).join('')}</div>
+    <button class="game-btn" id="wam-start">Start (30s)</button>
+    <div class="game-msg" id="wam-msg"></div>`;
+  let timeLeft=30, timerInterval;
+
+  el.querySelectorAll('.mole-hole').forEach(h=>{
+    h.addEventListener('click',()=>{
+      if(!gameRunning||+h.dataset.i!==active)return;
+      score++;
+      el.querySelector('#wam-score').textContent=`Score: ${score}`;
+      h.textContent='💥';
+      clearTimeout(timeoutId);
+      active=-1;
+      h.classList.remove('active');
+      setTimeout(()=>{h.textContent='🕳️';},200);
+      schedule();
+    });
+  });
+
+  function schedule(){
+    if(!gameRunning)return;
+    if(active>=0){
+      const prev=el.querySelectorAll('.mole-hole')[active];
+      prev.textContent='🕳️';prev.classList.remove('active');active=-1;
+    }
+    timeoutId=setTimeout(()=>{
+      active=Math.floor(Math.random()*9);
+      const h=el.querySelectorAll('.mole-hole')[active];
+      h.textContent='🐹';h.classList.add('active');
+      interval=Math.max(400,interval-5);
+      schedule();
+    },interval);
+  }
+
+  el.querySelector('#wam-start').addEventListener('click',()=>{
+    score=0;timeLeft=30;interval=900;gameRunning=true;active=-1;
+    el.querySelector('#wam-start').style.display='none';
+    el.querySelector('#wam-score').textContent='Score: 0';
+    timerInterval=setInterval(()=>{
+      timeLeft--;
+      el.querySelector('#wam-msg').textContent=`⏱ ${timeLeft}s left`;
+      if(timeLeft<=0){
+        clearInterval(timerInterval);clearTimeout(timeoutId);gameRunning=false;
+        el.querySelectorAll('.mole-hole').forEach(h=>{h.textContent='🕳️';h.classList.remove('active');});
+        el.querySelector('#wam-msg').textContent=`🏁 Time's up! Final score: ${score}`;
+        el.querySelector('#wam-start').style.display='';
+        el.querySelector('#wam-start').textContent='Play Again';
+      }
+    },1000);
+    schedule();
+  });
+  return ()=>{ clearTimeout(timeoutId); clearInterval(timerInterval); gameRunning=false; };
+};
+
+// STROOP COLOR TEST
+GAMES.stroop = (el) => {
+  const colors=[{name:'Red',hex:'#ef4444'},{name:'Blue',hex:'#3b82f6'},{name:'Green',hex:'#22c55e'},{name:'Yellow',hex:'#eab308'},{name:'Purple',hex:'#a855f7'}];
+  let score=0,wrong=0,q;
+  function next(){
+    let word=colors[Math.floor(Math.random()*colors.length)];
+    let ink=colors[Math.floor(Math.random()*colors.length)];
+    while(ink===word)ink=colors[Math.floor(Math.random()*colors.length)];
+    q=ink;
+    el.querySelector('#stroop-word').textContent=word.name;
+    el.querySelector('#stroop-word').style.color=ink.hex;
+  }
+  el.innerHTML = `
+    <p style="color:var(--muted);font-size:.85rem;text-align:center">Click the <strong>COLOR</strong> of the text (not what it says!)</p>
+    <div id="stroop-word">---</div>
+    <div class="game-score" id="st-score">Score: 0 | Wrong: 0</div>
+    <div class="stroop-opts">${colors.map(c=>`<button class="stroop-opt" data-name="${c.name}" style="background:${c.hex}">${c.name}</button>`).join('')}</div>`;
+  el.querySelectorAll('.stroop-opt').forEach(b=>{
+    b.addEventListener('click',()=>{
+      if(b.dataset.name===q.name)score++; else wrong++;
+      el.querySelector('#st-score').textContent=`Score: ${score} | Wrong: ${wrong}`;
+      next();
+    });
+  });
+  next();
+};
+
+// PRECISION CLICKER
+GAMES.clicker = (el) => {
+  let score=0, missed=0;
+  el.innerHTML = `
+    <div class="game-score" id="cl-score">Hits: 0 | Missed: 0</div>
+    <div id="clicker-area"></div>
+    <button class="game-btn" id="cl-start">Start</button>`;
+  const area=el.querySelector('#clicker-area');
+  let interval;
+  function addTarget(){
+    const t=document.createElement('div');
+    t.className='clicker-target';
+    const s=Math.floor(Math.random()*30)+24;
+    t.style.width=t.style.height=s+'px';
+    t.style.borderRadius='50%';
+    t.style.left=Math.floor(Math.random()*(300-s))+'px';
+    t.style.top=Math.floor(Math.random()*(160-s))+'px';
+    t.style.position='absolute';
+    t.textContent='✕';
+    t.style.fontSize='.5rem';
+    area.appendChild(t);
+    const to=setTimeout(()=>{if(t.parentNode){missed++;area.removeChild(t);el.querySelector('#cl-score').textContent=`Hits: ${score} | Missed: ${missed}`;}},1800);
+    t.addEventListener('click',()=>{
+      clearTimeout(to);
+      score++;
+      if(t.parentNode)area.removeChild(t);
+      el.querySelector('#cl-score').textContent=`Hits: ${score} | Missed: ${missed}`;
+    });
+  }
+  el.querySelector('#cl-start').addEventListener('click',()=>{
+    score=0;missed=0;
+    el.querySelector('#cl-start').style.display='none';
+    area.style.cursor='crosshair';
+    interval=setInterval(addTarget,700);
+    setTimeout(()=>{
+      clearInterval(interval);
+      area.innerHTML='';
+      el.querySelector('#cl-score').textContent=`🏁 Final: ${score} hits, ${missed} missed`;
+      el.querySelector('#cl-start').style.display='';
+      el.querySelector('#cl-start').textContent='Play Again';
+    },15000);
+  });
+  return ()=>clearInterval(interval);
+};
+
+// PONG
+GAMES.pong = (el) => {
+  el.innerHTML = `<canvas id="pong-canvas" width="400" height="240"></canvas>
+    <div style="display:flex;gap:.5rem;margin-top:.5rem;align-items:center">
+      <button class="game-btn" id="pong-start">Start</button>
+      <span style="color:var(--muted);font-size:.8rem">Use mouse / touch to move paddle</span>
+    </div>
+    <div class="game-score" id="pong-score">Player: 0 | CPU: 0</div>`;
+  const canvas=el.querySelector('#pong-canvas');
+  const ctx=canvas.getContext('2d');
+  canvas.style.width='100%'; canvas.style.maxWidth='400px';
+  let W=400,H=240,pw=8,ph=60,bx,by,bvx,bvy,py,cpuy,ps=0,cs=0,raf,running=false;
+  function init(){bx=W/2;by=H/2;const a=(Math.random()*.6+.2)*Math.PI*(Math.random()>.5?1:-1);bvx=Math.cos(a)*4;bvy=Math.sin(a)*4;py=H/2-ph/2;cpuy=H/2-ph/2;}
+  function draw(){
+    ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
+    ctx.setLineDash([8,8]); ctx.strokeStyle='#333'; ctx.beginPath(); ctx.moveTo(W/2,0); ctx.lineTo(W/2,H); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle='#7c3aed'; ctx.fillRect(0,py,pw,ph);
+    ctx.fillStyle='#06b6d4'; ctx.fillRect(W-pw,cpuy,pw,ph);
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(bx,by,6,0,Math.PI*2); ctx.fill();
+  }
+  function update(){
+    bx+=bvx; by+=bvy;
+    if(by<6){by=6;bvy*=-1;}
+    if(by>H-6){by=H-6;bvy*=-1;}
+    // player paddle
+    if(bx<=pw+6&&bx>=pw&&by>=py&&by<=py+ph){bvx=Math.abs(bvx);bvy+=(by-(py+ph/2))*0.1;}
+    // cpu
+    if(bx>=W-pw-6&&bx<=W-pw&&by>=cpuy&&by<=cpuy+ph){bvx=-Math.abs(bvx);bvy+=(by-(cpuy+ph/2))*0.1;}
+    // cpu AI
+    const cpuCenter=cpuy+ph/2;
+    if(cpuCenter<by-2)cpuy+=3; else if(cpuCenter>by+2)cpuy-=3;
+    cpuy=Math.max(0,Math.min(H-ph,cpuy));
+    // score
+    if(bx<0){cs++;el.querySelector('#pong-score').textContent=`Player: ${ps} | CPU: ${cs}`;init();}
+    if(bx>W){ps++;el.querySelector('#pong-score').textContent=`Player: ${ps} | CPU: ${cs}`;init();}
+    // speed cap
+    bvx=Math.max(-10,Math.min(10,bvx)); bvy=Math.max(-8,Math.min(8,bvy));
+  }
+  function loop(){if(!running)return;update();draw();raf=requestAnimationFrame(loop);}
+  canvas.addEventListener('mousemove',e=>{const r=canvas.getBoundingClientRect();const y=(e.clientY-r.top)*(H/r.height);py=Math.max(0,Math.min(H-ph,y-ph/2));});
+  canvas.addEventListener('touchmove',e=>{e.preventDefault();const r=canvas.getBoundingClientRect();const y=(e.touches[0].clientY-r.top)*(H/r.height);py=Math.max(0,Math.min(H-ph,y-ph/2));},{passive:false});
+  el.querySelector('#pong-start').addEventListener('click',()=>{
+    running=!running;
+    if(running){init();ps=0;cs=0;el.querySelector('#pong-start').textContent='Pause';loop();}
+    else{cancelAnimationFrame(raf);el.querySelector('#pong-start').textContent='Resume';}
+  });
+  draw();
+  return ()=>{running=false;cancelAnimationFrame(raf);};
+};
+
+// SNAKE
+GAMES.snake = (el) => {
+  el.innerHTML = `<canvas id="snake-canvas" width="300" height="300"></canvas>
+    <div style="margin-top:.4rem;color:var(--muted);font-size:.8rem">Arrow keys or WASD to move</div>
+    <button class="game-btn" id="sn-start">Start</button>
+    <div class="game-score" id="sn-score">Score: 0</div>`;
+  const canvas=el.querySelector('#snake-canvas');
+  canvas.style.width='100%';canvas.style.maxWidth='300px';
+  const ctx=canvas.getContext('2d');
+  const GS=20,COLS=15,ROWS=15;
+  let snake,dir,nextDir,food,raf,score,running=false;
+  function rnd(){return{x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*ROWS)};}
+  function init(){snake=[{x:7,y:7}];dir={x:1,y:0};nextDir={x:1,y:0};food=rnd();score=0;}
+  function draw(){
+    ctx.fillStyle='#050510';ctx.fillRect(0,0,300,300);
+    ctx.fillStyle='#7c3aed';
+    snake.forEach((s,i)=>{
+      ctx.fillStyle=i===0?'#a855f7':'#7c3aed';
+      ctx.fillRect(s.x*GS+1,s.y*GS+1,GS-2,GS-2);
+    });
+    ctx.fillStyle='#ef4444';ctx.beginPath();ctx.arc(food.x*GS+GS/2,food.y*GS+GS/2,GS/2-2,0,Math.PI*2);ctx.fill();
+  }
+  function step(){
+    dir=nextDir;
+    const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+    if(head.x<0||head.x>=COLS||head.y<0||head.y>=ROWS||snake.some(s=>s.x===head.x&&s.y===head.y)){
+      running=false;el.querySelector('#sn-score').textContent=`💀 Game over! Score: ${score}`;
+      el.querySelector('#sn-start').style.display='';el.querySelector('#sn-start').textContent='Play Again';return;
+    }
+    snake.unshift(head);
+    if(head.x===food.x&&head.y===food.y){score++;food=rnd();el.querySelector('#sn-score').textContent=`Score: ${score}`;}
+    else snake.pop();
+  }
+  let lastT=0;
+  function loop(t){if(!running)return;if(t-lastT>120){step();draw();lastT=t;}raf=requestAnimationFrame(loop);}
+  const keymap={ArrowUp:{x:0,y:-1},ArrowDown:{x:0,y:1},ArrowLeft:{x:-1,y:0},ArrowRight:{x:1,y:0},w:{x:0,y:-1},s:{x:0,y:1},a:{x:-1,y:0},d:{x:1,y:0}};
+  const kh=e=>{const nd=keymap[e.key];if(nd&&!(nd.x===-dir.x&&dir.x!==0)&&!(nd.y===-dir.y&&dir.y!==0)){nextDir=nd;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault();}};
+  document.addEventListener('keydown',kh);
+  el.querySelector('#sn-start').addEventListener('click',()=>{init();running=true;el.querySelector('#sn-start').style.display='none';el.querySelector('#sn-score').textContent='Score: 0';requestAnimationFrame(loop);});
+  draw();
+  return ()=>{running=false;cancelAnimationFrame(raf);document.removeEventListener('keydown',kh);};
+};
+
+// CLICK SPEED
+GAMES.clickspeed = (el) => {
+  let clicks=0,running=false,timeoutId;
+  el.innerHTML = `
+    <div class="game-score" id="cs-score">Click as fast as you can!</div>
+    <div id="cs-box" style="background:#1a1a2e;border-radius:12px;height:140px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;font-weight:700;user-select:none;border:2px solid var(--border)">Click to start!</div>`;
+  el.querySelector('#cs-box').addEventListener('click',()=>{
+    if(!running){
+      running=true;clicks=1;
+      el.querySelector('#cs-score').textContent='⚡ Clicking... 5 seconds!';
+      el.querySelector('#cs-box').textContent='CLICK! CLICK! CLICK!';
+      el.querySelector('#cs-box').style.borderColor='var(--accent)';
+      timeoutId=setTimeout(()=>{
+        running=false;
+        const cps=(clicks/5).toFixed(1);
+        el.querySelector('#cs-score').textContent=`🏁 ${clicks} clicks in 5s = ${cps} CPS — ${+cps>10?'🚀 Insane!':+cps>7?'🔥 Excellent!':+cps>5?'👍 Good!':'Try again!'}`;
+        el.querySelector('#cs-box').textContent='Click to try again';
+        el.querySelector('#cs-box').style.borderColor='var(--border)';
+      },5000);
+    } else {
+      clicks++;
+      el.querySelector('#cs-box').textContent=`${clicks}`;
+    }
+  });
+  return ()=>clearTimeout(timeoutId);
+};
+
+// ANAGRAM
+GAMES.anagram = (el) => {
+  const sets=[
+    {letters:'AELPT',words:['PLATE','PLEAT','LEAPT','PETAL','LEAP','TALE','PELT','PALE','ATE','PET','LAP','TAP','EAT','APE','TAL']},
+    {letters:'AENST',words:['STANE','NATES','ANTES','ETNAS','ANTS','TENS','NETS','EAST','SEAT','SANE','LEAN','STAN','ANT','TEN','NET','SET','SAT','NAT','ETA']},
+    {letters:'AEILRT',words:['RETAIL','TAILER','RETIAL','LITERA','TRAIL','TRIAL','LITER','LITRE','TILER','RILE','TILE','TIER','TIRE','LAIR','LIAR','RAIL','TAIL','LATE','REAL','RATE','TALE','TARE']},
+  ];
+  const set=sets[Math.floor(Math.random()*sets.length)];
+  let found=[];
+  el.innerHTML = `
+    <p style="color:var(--muted);font-size:.85rem">Make as many words as you can from these letters:</p>
+    <div class="morse-display" style="font-size:2.5rem;margin:.5rem 0">${set.letters.split('').join(' ')}</div>
+    <input class="game-input" id="ana-inp" placeholder="Type a word..." autocorrect="off" autocapitalize="off" spellcheck="false">
+    <button class="game-btn" id="ana-go">Submit</button>
+    <div id="ana-found" style="margin-top:.7rem;display:flex;flex-wrap:wrap;gap:.4rem"></div>
+    <div class="game-msg" id="ana-msg"></div>`;
+  const submit=()=>{
+    const val=el.querySelector('#ana-inp').value.toUpperCase().trim();
+    el.querySelector('#ana-inp').value='';
+    const msg=el.querySelector('#ana-msg');
+    if(!val)return;
+    if(found.includes(val)){msg.style.color='var(--muted)';msg.textContent='Already found!';return;}
+    // check letters available
+    const avail=set.letters.split('');
+    let ok=true;
+    for(const ch of val){const i=avail.indexOf(ch);if(i<0){ok=false;break;}avail.splice(i,1);}
+    if(!ok||val.length<3){msg.style.color='var(--danger)';msg.textContent='Can\'t make that from these letters (min 3)!';return;}
+    if(set.words.includes(val)){
+      found.push(val);
+      const chip=document.createElement('span');
+      chip.style.cssText='background:var(--accent);color:#fff;padding:.25rem .6rem;border-radius:99px;font-size:.8rem;font-weight:700';
+      chip.textContent=val;
+      el.querySelector('#ana-found').appendChild(chip);
+      msg.style.color='var(--success)';msg.textContent=`✅ "${val}" is valid! (${found.length} words found)`;
+    } else {
+      msg.style.color='var(--muted)';msg.textContent=`"${val}" — not in our list, but might be valid!`;
+    }
+  };
+  el.querySelector('#ana-go').addEventListener('click',submit);
+  el.querySelector('#ana-inp').addEventListener('keydown',e=>{if(e.key==='Enter')submit();});
+};
+
+// HUM (just a fun prompt)
+GAMES.hum = (el) => {
+  const songs=['Happy Birthday','Twinkle Twinkle Little Star','Seven Nation Army','We Will Rock You','Let It Be','Bohemian Rhapsody (the "Galileo" part)','Imperial March (Darth Vader\'s theme)','Eye of the Tiger','Sweet Home Alabama','Shape of You'];
+  const song=songs[Math.floor(Math.random()*songs.length)];
+  el.innerHTML = `
+    <div style="text-align:center;padding:1rem">
+      <div style="font-size:3rem;margin-bottom:.7rem">🎵</div>
+      <p style="font-size:1rem;color:var(--muted);margin-bottom:.5rem">Hum this song to whoever is nearby:</p>
+      <div style="font-size:1.5rem;font-weight:800;color:var(--accent2)">${song}</div>
+      <p style="font-size:.85rem;color:var(--muted);margin-top:.7rem">Can they guess it? No words allowed!</p>
+    </div>`;
+};
+
+// ─── INIT ─────────────────────────────────────────────────────────────────
+// Welcome animation
+document.getElementById('mainBtn').addEventListener('animationiteration', () => {});
+</script>
+</body>
+</html>
